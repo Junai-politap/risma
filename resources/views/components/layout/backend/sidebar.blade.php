@@ -81,6 +81,12 @@
             class="nav-link {{ request()->routeIs('backend/pengguna*') ? 'active' : '' }}">
             <span class="nav-icon"><i class="fa-solid fa-users"></i></span> Pengguna
         </a>
+
+        <a href="{{ url('backend/booking') }}"
+            class="nav-link {{ request()->routeIs('backend/booking*') ? 'active' : '' }}">
+            <span class="nav-icon"><i class="fa-solid fa-shopping-cart"></i></span> Data Booking
+        </a>
+
         <a href="{{ url('backend/ulasan') }}"
             class="nav-link {{ request()->routeIs('backend/ulasan*') ? 'active' : '' }}">
             <span class="nav-icon"><i class="fa-solid fa-star"></i></span> Ulasan

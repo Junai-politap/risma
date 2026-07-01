@@ -12,6 +12,10 @@ Route::prefix('backend')->group(function() {
     include "aktor/admin.php";
 });
 
+Route::prefix('pengguna')->group(function() {
+    include "aktor/pengguna.php";
+});
+
 
 Route::get('/add', [LoginController::class, 'test']);
 Route::get('login', [LoginController::class, 'login'])->name('login');

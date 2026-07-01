@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Backend\BookingController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\FasilitasController;
 use App\Http\Controllers\Backend\EventController;
@@ -14,7 +15,6 @@ Route::get('/',[DashboardController::class, 'index' ]);
 Route::resource('fasilitas', FasilitasController::class);
 
 Route::get('/dashboard',[DashboardController::class, 'index' ]);
-
 
 
 Route::get('/event',[EventController::class, 'index' ]);
@@ -60,3 +60,8 @@ Route::put('pengguna/update/{id}',[PenggunaController::class, 'update' ]);
 Route::get('pengguna/delete/{id}',[PenggunaController::class, 'destroy' ]);
 Route::put('pengguna/verifikasi/{pengguna}', [PenggunaController::class, 'verifikasi']);
 
+Route::get('booking', [BookingController::class, 'index']);
+Route::get('booking/show/{id}', [BookingController::class, 'show']);
+Route::put('booking/verifikasi/{booking}', [BookingController::class, 'verifikasi']);
+Route::put('booking/ditolak/{booking}', [BookingController::class, 'ditolak']);
+Route::put('booking/selesai/{booking}', [BookingController::class, 'selesai']);

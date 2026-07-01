@@ -15,6 +15,7 @@ class FasilitasContoller extends Controller
     {
         $data['list_fasilitas'] = Fasilitas::where('jenis_fasilitas', 'Fasilitas Utama')->get();
         $data['list_fasilitas_pendukung'] = Fasilitas::where('jenis_fasilitas', 'Fasilitas Pendukung')->get();
+        $data['pengguna'] = $pengguna = auth()->guard('pengguna')->user();
         return View('frontend.fasilitas', $data);
     }
 

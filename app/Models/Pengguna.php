@@ -27,4 +27,9 @@ class Pengguna extends ModelAuthenticate
         }
     }
 
+    public function PemesananFasilitas()
+    {
+        return $this->belongsTo(PemesananFasilitas::class, 'nik');
+    }
+
 }

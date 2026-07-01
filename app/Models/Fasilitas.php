@@ -21,4 +21,9 @@ class Fasilitas extends Model
 
         }
     }
+
+    public function PemesananFasilitas()
+    {
+        return $this->belongsTo(PemesananFasilitas::class, 'id');
+    }
 }

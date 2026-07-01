@@ -48,23 +48,102 @@
                                 <span class="fac-tag utama">Fasilitas Utama</span>
                                 <div style="font-weight:700;font-size:.97rem;color:var(--text-dark);margin-bottom:6px;">
                                     {{ $fasilitas->nama }}</div>
-                                <p style="font-size:.84rem;color:var(--text-light);line-height:1.65;margin:0 0 14px;">
-                                    {{ $fasilitas->deskripsi }}</p>
+
 
                                 <div class="row g-4">
-                                    <div class="col-lg-6 col-md-6">
-                                        <button class="btn-primary-custom">
+                                    <div class="col-md-1"></div>
+                                    <div class="col-lg-5">
+                                        <a href="{{ url('login') }}" class="btn btn-primary">
                                             <i class="bi bi-cart"></i> Booking
+                                        </a>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <button class="btn btn-primary" data-bs-toggle="modal"
+                                            data-bs-target="#exampleModal{{ $fasilitas->id }}">
+                                            <i class="bi bi-info"></i> Detail
                                         </button>
                                     </div>
-                                    <div class="col-lg-6 col-md-6">
-                                        <button class="btn-primary-custom">
-                                            <i class="bi bi-eye"></i> Lihat Detail
-                                        </button>
+                                    <div class="col-md-1"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal fade" id="exampleModal{{ $fasilitas->id }}" tabindex="-1"
+                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                                        Detail {{ $fasilitas->nama }}
+                                    </h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <div class="card mb-4">
+                                                <div class="card-body text-center">
+                                                    <img src="{{ url("public/$fasilitas->foto") }}" class="img-fluid"
+                                                        style="width: 100%;">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-8">
+                                            <div class="card mb-4">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-sm-5">
+                                                            <p class="mb-0">Nama Fasilitas</p>
+                                                        </div>
+                                                        <div class="col-sm-7">
+                                                            <p class="text-muted mb-0">{{ $fasilitas->nama }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <hr>
+                                                    <div class="row">
+                                                        <div class="col-sm-5">
+                                                            <p class="mb-0">Kapasitas</p>
+                                                        </div>
+                                                        <div class="col-sm-7">
+                                                            <p class="text-muted mb-0">{{ $fasilitas->kapasitas }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <hr>
+                                                    <div class="row">
+                                                        <div class="col-sm-5">
+                                                            <p class="mb-0">Status</p>
+                                                        </div>
+                                                        <div class="col-sm-7">
+                                                            <p class="text-muted mb-0">{{ $fasilitas->status }}</p>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="card mb-4 mb-md-0">
+                                                    <div class="card-body">
+                                                        <p class="mb-4">
+                                                            {{ $fasilitas->deskripsi }}
+                                                        </p>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
                                     </div>
                                 </div>
-
-
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i
+                                            class="bi bi-times"></i>Close</button>
+                                    {{-- <button type="button" class="btn btn-primary">Save
+                                        changes</button> --}}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -84,7 +163,7 @@
                     <p class="sdesc">Peralatan dan perlengkapan yang tersedia untuk mendukung kegiatan.</p>
                 </div>
             </div>
-           <div class="row g-4">
+            <div class="row g-4">
                 @foreach ($list_fasilitas_pendukung as $fasilitas)
                     <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="">
                         <div class="fac-card">
@@ -97,21 +176,92 @@
                             </div>
                             <div class="fac-body">
                                 <span class="fac-tag utama">Fasilitas Pendukung</span>
-                                <div style="font-weight:700;font-size:.97rem;color:var(--text-dark);margin-bottom:6px;">
+                                <div
+                                    style="font-weight:700;font-size:.97rem;color:var(--text-dark);margin-bottom:6px;">
                                     {{ $fasilitas->nama }}</div>
                                 <p style="font-size:.84rem;color:var(--text-light);line-height:1.65;margin:0 0 14px;">
                                     {{ $fasilitas->deskripsi }}</p>
 
                                 <div class="row g-4">
-                                    
+
                                     <div class="col-lg-6 col-md-6">
-                                        <button class="btn-primary-custom">
-                                            <i class="bi bi-eye"></i> Lihat Detail
+                                        <button class="btn btn-primary" data-bs-toggle="modal"
+                                            data-bs-target="#exampleModalPendukung{{ $fasilitas->id }}">
+                                            <i class="bi bi-info"></i> Detail
                                         </button>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal fade" id="exampleModalPendukung{{ $fasilitas->id }}" tabindex="-1"
+                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                                        Detail {{ $fasilitas->nama }}
+                                    </h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <div class="card mb-4">
+                                                <div class="card-body text-center">
+                                                    <img src="{{ url("public/$fasilitas->foto") }}" class="img-fluid"
+                                                        style="width: 100%;">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-8">
+                                            <div class="card mb-4">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-sm-5">
+                                                            <p class="mb-0">Nama Fasilitas</p>
+                                                        </div>
+                                                        <div class="col-sm-7">
+                                                            <p class="text-muted mb-0">{{ $fasilitas->nama }}</p>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <hr>
+                                                    <div class="row">
+                                                        <div class="col-sm-5">
+                                                            <p class="mb-0">Status</p>
+                                                        </div>
+                                                        <div class="col-sm-7">
+                                                            <p class="text-muted mb-0">{{ $fasilitas->status }}</p>
+                                                        </div>
+                                                    </div>
 
+                                                </div>
+                                            </div>
 
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="card mb-4 mb-md-0">
+                                                    <div class="card-body">
+                                                        <p class="mb-4">
+                                                            {{ $fasilitas->deskripsi }}
+                                                        </p>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i
+                                            class="bi bi-times"></i>Close</button>
+                                    {{-- <button type="button" class="btn btn-primary">Save
+                                        changes</button> --}}
+                                </div>
                             </div>
                         </div>
                     </div>
