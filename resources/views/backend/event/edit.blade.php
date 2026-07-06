@@ -1,5 +1,5 @@
 <x-backend>
-    <div class="max-w-2xl">
+    <div class="max">
         <a href="{{ url('backend/event') }}"
             class="text-sm text-slate-500 hover:text-blue-600 flex items-center gap-1 mb-5">
             <i class="fa-solid fa-arrow-left text-xs"></i> Kembali
@@ -91,7 +91,7 @@
                         <label class="form-label">Foto Event</label>
                         @if ($event->foto)
                             <div class="mb-3">
-                                <img src="{{ Storage::url($event->foto) }}"
+                                <img src="{{ url("public/$event->foto") }}"
                                     class="rounded-xl h-40 object-cover border border-slate-200">
                                 <p class="text-xs text-slate-400 mt-1">Foto saat ini. Upload baru untuk mengganti.</p>
                             </div>

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Panel') — Learning Center</title>
     <link rel="icon" type="image/png" href="{{ url('public/images/logo-lc.png') }}">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -13,6 +14,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
     <style>
         * {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -321,6 +324,45 @@
             padding: 8px 0;
         }
     </style>
+    <style>
+        /* light theme */
+        --color-surface: var(--color-white);
+        --color-surface-alt: var(--color-neutral-50);
+        --color-on-surface: var(--color-neutral-600);
+        --color-on-surface-strong: var(--color-neutral-900);
+        --color-primary: var(--color-black);
+        --color-on-primary: var(--color-neutral-100);
+        --color-secondary: var(--color-neutral-800);
+        --color-on-secondary: var(--color-white);
+        --color-outline: var(--color-neutral-300);
+        --color-outline-strong: var(--color-neutral-800);
+
+        /* dark theme */
+        --color-surface-dark: var(--color-neutral-950);
+        --color-surface-dark-alt: var(--color-neutral-900);
+        --color-on-surface-dark: var(--color-neutral-300);
+        --color-on-surface-dark-strong: var(--color-white);
+        --color-primary-dark: var(--color-white);
+        --color-on-primary-dark: var(--color-black);
+        --color-secondary-dark: var(--color-neutral-300);
+        --color-on-secondary-dark: var(--color-black);
+        --color-outline-dark: var(--color-neutral-700);
+        --color-outline-dark-strong: var(--color-neutral-300);
+
+        /* shared colors */
+        --color-info: var(--color-sky-500);
+        --color-on-info: var(--color-white);
+        --color-success: var(--color-green-500);
+        --color-on-success: var(--color-white);
+        --color-warning: var(--color-amber-500);
+        --color-on-warning: var(--color-white);
+        --color-danger: var(--color-red-500);
+        --color-on-danger: var(--color-white);
+
+        /* border radius */
+        --radius-radius: var(--radius-sm);
+    </style>
+
 
     <details>
         <summary>
@@ -344,38 +386,12 @@
     <div class="md:ml-64 min-h-screen flex flex-col">
         <x-layout.backend.header />
         <main class="flex-1 p-6 md:p-8">
-            @if (session('success'))
-                <div class="alert-s mb-4"><i class="fa-solid fa-circle-check"></i> {{ session('success') }}</div>
-            @endif
-            @if (session('error'))
-                <div class="alert-e mb-4"><i class="fa-solid fa-circle-xmark"></i> {{ session('error') }}</div>
-            @endif
+
             {{ $slot }}
         </main>
     </div>
 
-    {{-- DELETE MODAL --}}
-    <div id="delModal" style="display:none"
-        class="fixed inset-0 z-[9999] bg-black/50 backdrop-blur-sm flex items-center justify-center"
-        onclick="if(event.target===this)closeDel()">
-        <div class="bg-white rounded-2xl p-7 max-w-sm w-full mx-4 text-center shadow-2xl">
-            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <i class="fa-solid fa-trash text-red-500 text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-800 mb-2">Hapus Data?</h3>
-            <p class="text-slate-500 text-sm mb-6">Data yang dihapus <strong>tidak dapat dikembalikan</strong>.</p>
-            <div class="flex gap-3">
-                <button onclick="closeDel()"
-                    class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Batal</button>
-                <form id="delForm" method="POST" class="flex-1">
-                    @csrf @method('DELETE')
-                    <button type="submit"
-                        class="w-full py-2.5 rounded-xl bg-red-500 text-white font-bold text-sm hover:bg-red-600">Ya,
-                        Hapus</button>
-                </form>
-            </div>
-        </div>
-    </div>
+
 
     <script>
         function openDel(url) {
@@ -392,6 +408,99 @@
                 el.style.opacity = '0';
                 setTimeout(() => el.remove(), 500);
             }, 4000);
+        });
+    </script>
+
+    <script>
+        function openLogoutModal() {
+
+            const modal = document.getElementById('logoutModal');
+            const content = document.getElementById('logoutContent');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            setTimeout(() => {
+                content.classList.remove('scale-90', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+        }
+
+        function closeLogoutModal() {
+
+            const modal = document.getElementById('logoutModal');
+            const content = document.getElementById('logoutContent');
+
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-90', 'opacity-0');
+
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 250);
+
+        }
+
+        // Klik area luar modal
+        document.getElementById('logoutModal').addEventListener('click', function(e) {
+
+            if (e.target === this) {
+                closeLogoutModal();
+            }
+
+        });
+
+        // Tombol ESC
+        document.addEventListener('keydown', function(e) {
+
+            if (e.key === 'Escape') {
+                closeLogoutModal();
+            }
+
+        });
+    </script>
+    <script>
+        function openImportModal() {
+
+            const modal = document.getElementById('importModal');
+            const content = document.getElementById('importContent');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            setTimeout(() => {
+
+                content.classList.remove('scale-90', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+
+            }, 10);
+
+        }
+
+        function closeImportModal() {
+
+            const modal = document.getElementById('importModal');
+            const content = document.getElementById('importContent');
+
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-90', 'opacity-0');
+
+            setTimeout(() => {
+
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+
+            }, 250);
+
+        }
+
+        document.getElementById('importModal').addEventListener('click', function(e) {
+
+            if (e.target === this) {
+                closeImportModal();
+            }
+
         });
     </script>
     @stack('scripts')

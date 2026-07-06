@@ -37,7 +37,7 @@
                     <a class="nav-link {{ Request::routeIs('pengguna/kontak') ? 'active' : '' }}" href="{{url('pengguna/kontak') }}">Kontak</a>
                 </li>
             </ul>
-            <a href="{{url('logout') }}" class="btn-login-nav">
+            <a href="{{url('logout') }}" class="btn-login-nav" onclick="return confirm('Apakah Anda Yakin Ingin Keluar?')">
                 <i class="bi bi-person-fill"></i> Logout
             </a>
         </div>

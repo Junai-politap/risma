@@ -10,14 +10,16 @@ class Ulasan extends Model
     protected $table = 'ulasan';
 
     protected $fillable = [
-        'user_id',
-        'instansi',
+        'nama',
+        'email',
+        'no_hp',
+        'alamat',
         'rating',
         'komentar',
     ];
 
-    public function user(): BelongsTo
+   public function Pengguna()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Pengguna::class, 'nik');
     }
 }

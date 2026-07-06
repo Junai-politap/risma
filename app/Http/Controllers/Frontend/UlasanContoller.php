@@ -13,7 +13,7 @@ class UlasanContoller extends Controller
      */
     public function index()
     {
-        $data['list_ulasan'] = Ulasan::all();
+        $data['list_ulasan'] = Ulasan::latest()->paginate(5);
         return view('frontend.ulasan',$data);
     }
 

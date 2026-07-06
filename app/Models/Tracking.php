@@ -6,6 +6,7 @@ use Illuminate\Support\Str;
 class Tracking extends Model
 {
     protected $table ='tracking';
+    
 
 
     public function booking()

@@ -19,6 +19,7 @@
         </div>
     </section>
 
+
     {{-- FASILITAS UTAMA --}}
     <section style="background:var(--bg-light);">
         <div class="container">
@@ -36,26 +37,40 @@
                                     </div>
                                     <div
                                         class="d-flex flex-wrap flex-sm-nowrap justify-content-between py-3 px-2 bg-secondary">
-                                        <div class="w-100 text-center py-1 px-2">
+                                        <div class="w-100 text-left py-1 px-2">
                                             <span class="text-medium">
                                                 Nama Fasilitas :
                                             </span>
                                             {{ $booking->fasilitas->nama }}
                                         </div>
-                                        <div class="w-100 text-center py-1 px-2">
+                                        <div class="w-100 text-left py-1 px-2">
                                             <span class="text-medium">
                                                 Nama Kegiatan :
                                             </span>
                                             {{ $booking->nama_kegiatan }}
                                         </div>
-                                        <div class="w-100 text-center py-1 px-2">
+
+                                    </div>
+
+                                    <div
+                                        class="d-flex flex-wrap flex-sm-nowrap justify-content-between py-3 px-2 bg-secondary">
+
+                                        <div class="w-100 text-left py-1 px-2">
                                             <span class="text-medium">
                                                 Tanggal Kegiatan :
                                             </span>
                                             {{ date('d-M-Y', strtotime($booking->tanggal_mulai)) }} /
                                             {{ date('d-M-Y', strtotime($booking->tanggal_selesai)) }}
                                         </div>
+
+                                        <div class="w-100 text-left py-1 px-2">
+                                            <span class="text-medium">
+                                                Catatan Kegiatan :
+                                            </span>
+                                            {{ $booking->catatan }}
+                                        </div>
                                     </div>
+
                                     <div class="card-body">
                                         <div
                                             class="steps d-flex flex-wrap flex-sm-nowrap justify-content-between padding-top-2x padding-bottom-1x">
@@ -130,11 +145,25 @@
                                             href="{{ url("public/$booking->file_proposal") }}" target="_blank">
                                             Lihat Dokumen
                                         </a>
+
+                                        @php
+                                            $expired = now()->greaterThan(
+                                                \Carbon\Carbon::parse($booking->created_at)->addMinutes(5),
+                                            );
+                                        @endphp
                                         @if ($booking->status == '1')
-                                            <a class="btn btn-outline-danger btn-rounded btn-sm float-end"
-                                                href="orderDetails">
-                                                Batalkan Pemesanan
-                                            </a>
+                                            @if (!$expired)
+                                                <a href="{{ url('pengguna/fasilitas/batal', $booking->id) }}"
+                                                    onclick="return confirm('Apakah Anda yakin ingin membatalkan pemesanan ini?')"
+                                                    class="btn btn-outline-danger btn-rounded btn-sm float-end">
+                                                    Batalkan Pemesanan
+                                                </a>
+                                            @else
+                                                <button type="button"
+                                                    class="btn btn-secondary btn-rounded btn-sm float-end" disabled>
+                                                    Waktu Pembatalan Habis
+                                                </button>
+                                            @endif
                                         @endif
 
                                     </div>
@@ -300,11 +329,11 @@
                                         </div>
 
                                         <div class="form-group row mt-3">
-                                            <label for="inputEmail3" class="col-sm-4 col-form-label">Tanggal Mulai
+                                            <label class="col-sm-4 col-form-label">Tanggal Mulai
                                                 Kegiatan</label>
                                             <div class="col-sm-8">
-                                                <input type="date" class="form-control" name="tanggal_mulai"
-                                                    required>
+                                                <input id="tanggal_mulai{{ $fasilitas->id }}" type="date"
+                                                    class="form-control" name="tanggal_mulai" required>
                                             </div>
                                         </div>
 
@@ -312,8 +341,8 @@
                                             <label for="inputEmail3" class="col-sm-4 col-form-label">Tanggal Selesai
                                                 Kegiatan</label>
                                             <div class="col-sm-8">
-                                                <input type="date" class="form-control" name="tanggal_selesai"
-                                                    required>
+                                                <input id="tanggal_selesai{{ $fasilitas->id }}" type="date"
+                                                    class="form-control" name="tanggal_selesai" required>
                                             </div>
                                         </div>
 
@@ -367,19 +396,19 @@
                                                                 </div>
                                                                 <div
                                                                     class="d-flex flex-wrap flex-sm-nowrap justify-content-between py-3 px-2 bg-secondary">
-                                                                    <div class="w-100 text-center py-1 px-2">
+                                                                    <div class="w-100 text-left py-1 px-2">
                                                                         <span class="text-medium">
                                                                             Nama Fasilitas :
                                                                         </span>
                                                                         {{ $booking->fasilitas->nama }}
                                                                     </div>
-                                                                    <div class="w-100 text-center py-1 px-2">
+                                                                    <div class="w-100 text-left py-1 px-2">
                                                                         <span class="text-medium">
                                                                             Nama Kegiatan :
                                                                         </span>
                                                                         {{ $booking->nama_kegiatan }}
                                                                     </div>
-                                                                    <div class="w-100 text-center py-1 px-2">
+                                                                    <div class="w-100 text-left py-1 px-2">
                                                                         <span class="text-medium">
                                                                             Tanggal Kegiatan :
                                                                         </span>
@@ -489,12 +518,13 @@
 
                                     </div>
                                 </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i
-                                        class="bi bi-times"></i>Close</button>
-                                {{-- <button type="button" class="btn btn-primary">Save
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i
+                                            class="bi bi-times"></i>Close</button>
+                                    {{-- <button type="button" class="btn btn-primary">Save
                                         changes</button> --}}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -775,4 +805,46 @@
             </div>
         </div>
     </div>
+
+
+    <script>
+        let tanggalBlock = @json($tanggal_block);
+
+
+        @foreach ($list_fasilitas as $fasilitas)
+
+            let block{{ $fasilitas->id }} =
+                tanggalBlock[{{ $fasilitas->id }}] ?? [];
+
+
+            document
+                .getElementById('tanggal_mulai{{ $fasilitas->id }}')
+                .addEventListener('change', function() {
+
+                    if (block{{ $fasilitas->id }}.includes(this.value)) {
+
+                        alert('Tanggal sudah dibooking');
+
+                        this.value = '';
+
+                    }
+
+                });
+
+
+            document
+                .getElementById('tanggal_selesai{{ $fasilitas->id }}')
+                .addEventListener('change', function() {
+
+                    if (block{{ $fasilitas->id }}.includes(this.value)) {
+
+                        alert('Tanggal sudah dibooking');
+
+                        this.value = '';
+
+                    }
+
+                });
+        @endforeach
+    </script>
     </x-frontend>

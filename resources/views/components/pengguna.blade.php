@@ -498,9 +498,7 @@
 
     {{-- Style khusus halaman home yang sebelumnya berada di home.blade.php --}}
     <style>
-        /* ══════════════════════════════════════════════════════════════
-           HERO SECTION
-        ══════════════════════════════════════════════════════════════ */
+       
         .hero-section {
             position: relative;
             min-height: 100vh;
@@ -621,9 +619,7 @@
             }
         }
 
-        /* ══════════════════════════════════════════════════════════════
-           FACILITIES SECTION
-        ══════════════════════════════════════════════════════════════ */
+        
         .facilities-section {
             background: var(--bg-white);
         }
@@ -691,9 +687,7 @@
             margin: 0;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-           EVENTS SECTION
-        ══════════════════════════════════════════════════════════════ */
+       
         .events-section {
             background: var(--bg-light);
         }
@@ -785,9 +779,7 @@
             flex: 1;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-           CTA SECTION
-        ══════════════════════════════════════════════════════════════ */
+        
         .cta-section {
             background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
             padding: 80px 0;
@@ -845,9 +837,7 @@
             border-color: #fff;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-       PAGE HERO
-    ══════════════════════════════════════════════════════════════ */
+      
         .page-hero {
             position: relative;
             padding: 160px 0 80px;
@@ -933,9 +923,7 @@
             margin-bottom: 8px;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-       FACILITY CARDS
-    ══════════════════════════════════════════════════════════════ */
+       
         .fac-card {
             background: var(--bg-white);
             border-radius: var(--radius-lg);
@@ -1051,9 +1039,7 @@
             box-shadow: var(--shadow-md);
         }
 
-        /* ══════════════════════════════════════════════════════════════
-       PENDUKUNG CARDS
-    ══════════════════════════════════════════════════════════════ */
+       
         .pendukung-card {
             background: var(--bg-white);
             border: 1px solid var(--primary-lightest);
@@ -1091,9 +1077,7 @@
             color: #fff;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-       PAKET CARDS
-    ══════════════════════════════════════════════════════════════ */
+       
         .paket-card {
             background: var(--bg-white);
             border: 2px solid var(--primary-lightest);
@@ -1157,9 +1141,7 @@
             flex-shrink: 0;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-       REVIEW SECTION
-    ══════════════════════════════════════════════════════════════ */
+        
         .rating-summary {
             background: var(--primary-dark);
             color: #fff;
@@ -1222,9 +1204,7 @@
             letter-spacing: 1px;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-       REVIEW FORM
-    ══════════════════════════════════════════════════════════════ */
+       
         .review-input-card {
             background: var(--bg-white);
             border: 1px solid var(--primary-lightest);
@@ -1258,9 +1238,7 @@
             color: #FDD835;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-       MODAL
-    ══════════════════════════════════════════════════════════════ */
+       
         .modal-facility-img {
             width: 100%;
             height: 300px;
@@ -1275,9 +1253,7 @@
             padding: 0 4px;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-       CSS EVENT
-    ══════════════════════════════════════════════════════════════ */
+       
         .event-tab-btn {
             background: transparent;
             border: 2px solid var(--br-100);
@@ -1387,9 +1363,7 @@
             gap: 4px;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-       CSS KONTAK
-    ══════════════════════════════════════════════════════════════ */
+     
         .contact-card {
             background: #fff;
             border: 1px solid #E3F2FD;
@@ -1484,6 +1458,7 @@
             box-shadow: 0 12px 25px rgba(21, 101, 192, .35);
         }
     </style>
+    
     <style>
         body {
             margin-top: 20px;

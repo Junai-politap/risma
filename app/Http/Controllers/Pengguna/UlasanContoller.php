@@ -14,6 +14,7 @@ class UlasanContoller extends Controller
     public function index()
     {
         $data['list_ulasan'] = Ulasan::all();
+        $data['pengguna'] = $pengguna = auth()->guard('pengguna')->user();
         return view('pengguna.ulasan',$data);
     }
 
@@ -30,7 +31,17 @@ class UlasanContoller extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $ulasan = new Ulasan();
+        $ulasan->nik = $request->nik;
+        $ulasan->nama = $request->nama;
+        $ulasan->alamat = $request->alamat;
+        $ulasan->email = $request->email;
+        $ulasan->no_hp = $request->no_hp;
+        $ulasan->rating = $request->rating;
+        $ulasan->komentar = $request->komentar;
+        $ulasan->save();
+
+        return redirect('pengguna/ulasan')->with('success', 'Ulasan berhasil dikirim!');
     }
 
     /**
